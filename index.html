@@ -1,37 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page ki encoding aur viewport settings jo mobile responsiveness ke liye zaruri hai -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- <link rel="stylesheet" href="/style.css"> -->
-    <title> E-COMMERCE WEBSITE BY EDYODA | CREATED BY PRIYANKA SHARMA </title>
-    <!-- favicon -->
+    
+    <title> E-COMMERCE WEBSITE BY EDYODA | CREATED BY SIMRAN PUNDIR </title>
+    
+    <!-- Favicon: Browser tab me dikhne wala icon -->
     <link rel="icon" href="https://yt3.ggpht.com/a/AGF-l78km1YyNXmF0r3-0CycCA0HLA_i6zYn_8NZEg=s900-c-k-c0xffffffff-no-rj-mo" type="image/gif" sizes="16x16">
-    <!-- header links -->
-    <script src="https://kit.fontawesome.com/4a3b1f73a2.js"></script>
+    
+    <!-- External CSS Libraries: FontAwesome (icons ke liye) aur Google Fonts (achhe fonts ke liye) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link href="https://fonts.googleapis.com/css?family=Lato&display=swap" rel="stylesheet">
-    <!-- slider links -->
-    <!-- <script src="http://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script> -->
+    
+    <!-- jQuery: Slider aur baki functions ke liye zaruri library -->
     <script src="js/jQuery3.4.1.js"></script>
+    
+    <!-- Slick Slider CSS: Hero section me slides dikhane ke liye -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css">
 </head>
 
 <body>
-    <!-- HEADER -->
+    <!-- HEADER SECTION: Isme logo, search aur cart icon hote hain -->
     <div id="1"></div>
     <script>
+        // header.html file ko index.html me load karne ke liye function call
         load("header.html");
         function load(url)
         {
             req = new XMLHttpRequest();
-            req.open("GET", url, false);
+            req.open("GET", url, false); // URL se content fetch karna
             req.send(null);
-            document.getElementById(1).innerHTML = req.responseText;
+            document.getElementById(1).innerHTML = req.responseText; // Header content ko div#1 me dalna
         }
     </script>
-    <!-- SLIDER -->
+
+    <!-- SLIDER SECTION: Homepage ke bade banner images -->
     <div id="2"></div>
     <script>
         load("slider.html");
@@ -44,7 +51,20 @@
         }
     </script>
 
-    <!-- CONTENT SECTION -->
+    <!-- CATEGORIES SECTION: Products ki categories dikhane ke liye -->
+    <div id="categories-container"></div>
+    <script>
+        load("categories.html");
+        function load(url)
+        {
+            req = new XMLHttpRequest();
+            req.open("GET", url, false);
+            req.send(null);
+            document.getElementById("categories-container").innerHTML = req.responseText;
+        }
+    </script>
+
+    <!-- CONTENT SECTION: Products list dikhane ke liye -->
     <div id="3"></div>
     <script>
         load("content.html");
@@ -57,7 +77,33 @@
         }
     </script>
 
-    <!-- FOOTER -->
+    <!-- BRANDS SECTION: Available brands ke logos ya names -->
+    <div id="brands-container"></div>
+    <script>
+        load("brands.html");
+        function load(url)
+        {
+            req = new XMLHttpRequest();
+            req.open("GET", url, false);
+            req.send(null);
+            document.getElementById("brands-container").innerHTML = req.responseText;
+        }
+    </script>
+
+    <!-- WHY CHOOSE US SECTION: Service ke fayde dikhane ke liye -->
+    <div id="why-choose-container"></div>
+    <script>
+        load("whyChoose.html");
+        function load(url)
+        {
+            req = new XMLHttpRequest();
+            req.open("GET", url, false);
+            req.send(null);
+            document.getElementById("why-choose-container").innerHTML = req.responseText;
+        }
+    </script>
+
+    <!-- FOOTER SECTION: Copyright aur links ke liye -->
     <div id="4"></div>
     <script>
         load("footer.html");
@@ -72,24 +118,23 @@
 
 </body>
 
-<!-- slider JS START -->
+<!-- SLIDER JS: Slider ko initialize karne aur uske behavior ko set karne ke liye -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
 <script>
     $(document).ready(function()
     {
     $('#containerSlider').slick({
-        dots: true,
-        infinite: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        autoplay: true,
-        autoplaySpeed: 1500,
+        dots: true,          // Dots navigation dikhayega
+        infinite: true,      // Khatam hone par wapas start hoga
+        slidesToShow: 1,     // Ek baar me ek slide
+        slidesToScroll: 1,   // Ek baar me ek scroll
+        autoplay: true,      // Apne aap chalega
+        autoplaySpeed: 1500, // 1.5 seconds ka delay
         });
     });
 </script>
-<!-- slider JS ENDS -->
 
-<!-- content JS -->
+<!-- MAIN CONTENT JS: Isme product list lane ka logic hai -->
 <script src="content.js"></script>
 
-</html>
+</html>

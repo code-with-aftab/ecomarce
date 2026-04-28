@@ -1,8 +1,11 @@
+/* Page styling aur main fonts */
 body
 {
     margin: 0;
     font-family: 'Lato', sans-serif;
 }
+
+/* Category headings (e.g., Clothing, Accessories) */
 h1
 {
     width: 90%;
@@ -12,6 +15,8 @@ h1
     font-weight: 700;
     text-transform: capitalize;
 }
+
+/* Product grid system (5 columns by default) */
 #containerClothing, #containerAccessories
 {
     display: grid;
@@ -21,73 +26,66 @@ h1
     margin: auto;
     padding-bottom: 40px;
 }
+
+/* Individual product card (box) styling */
 #box 
 {
     width: 100%;
     background-color: white;
     align-content: center;
     border-radius: 10px;
-    box-shadow: 1px 2px 6px 2px rgb(219, 219, 219);
+    box-shadow: 1px 2px 6px 2px rgb(219, 219, 219); /* Card shadow */
 }
+
+/* Card par hover karne se shadow badhegi */
 #box:hover
 {
     box-shadow: 1px 6px 3px 0 rgb(185, 185, 185);
 }
-#containerClothing img
+
+/* Product images styling within the card */
+#containerClothing img, #containerAccessories img
 {
     width: 100%;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
 }
-#containerAccessories img
-{
-    width: 100%;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-}
+
+/* Card ke andar text details ki styling */
 #details
 {
     padding: 0 15px;
     text-transform: capitalize;
 }
+
 #box a 
 {
     text-decoration: none;
     color: rgb(29, 29, 29);
 }
-h3
-{
-    font-size: 16px;
-}
-h4
-{
-    font-weight: 100;
-}
-h2
-{
-    color: rgb(3, 94, 94);
-}
 
-/* ----------------------------- MEDIA QUERY --------------------------- */
+/* Product name price styling */
+h3 { font-size: 16px; }
+h4 { font-weight: 100; }
+h2 { color: rgb(3, 94, 94); }
 
+/* ----------------------------- MEDIA QUERIES (Responsiveness) --------------------------- */
+
+/* screen size 1070px se kam hone par grid layout adjustment */
 @media(max-width: 1070px)
 {
-    h1
-    {
-        font-size: 25px;
-    }
+    h1 { font-size: 25px; }
     #containerClothing, #containerAccessories
     {
         width: 95%;
         grid-gap: 10px;
     }
 }
+
+/* screen size 850px se kam hone par 3 columns grid */
 @media(max-width: 850px)
 {
-    h1 
-    {
-        width: 80%;
-    }
+    h1 { width: 80%; }
     #containerClothing, #containerAccessories
     {
         display: grid;
@@ -96,41 +94,27 @@ h2
         width: 80%;
     }    
 }
+
+/* Chhoti screens ke liye mazeed adjustments */
 @media(max-width: 650px)
 {
-    h1
-    {
-        font-size: 20px;
-    }
-    h1 
-    {
-        width: 90%;
-    }
-    #containerClothing, #containerAccessories
-    {
-        width: 90%;
-    }
+    h1 { font-size: 20px; width: 90%; }
+    #containerClothing, #containerAccessories { width: 90%; }
 }
+
 @media(max-width: 600px)
 {
-    h1 
-    {
-        width: 70%;
-    }
-    #containerClothing, #containerAccessories
-    {
-        width: 70%;
-    }
+    h1 { width: 70%; }
+    #containerClothing, #containerAccessories { width: 70%; }
 }
+
+/* Mobile screens par sirf 2 columns grid dikhegi */
 @media(max-width: 505px)
 {
-    h1 
-    {
-        width: 80%;
-    }
+    h1 { width: 80%; }
     #containerClothing, #containerAccessories
     {
         width: 80%;
         grid-template-columns: repeat(2, 1fr);
     }
-}
+}
